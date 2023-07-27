@@ -15,9 +15,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.twobayt.imagemanager.*
-import android.app.Activity
-import java.lang.UnsupportedOperationException
-
 
 class HomeFragment : Fragment(), ICropProvider{
 
@@ -26,7 +23,6 @@ class HomeFragment : Fragment(), ICropProvider{
     private lateinit var selectedImage: ImageView
 
     private var imageManager: ImageManager? = null
-    var TAG:String = "HomeFragment"
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val v = inflater.inflate(R.layout.fragment_home, container, false)
@@ -36,7 +32,6 @@ class HomeFragment : Fragment(), ICropProvider{
         checkWriteStoragePermission()
         return v
     }
-
 
     private fun buildImageManager(savedInstanceState: Bundle?) {
         imageManager = ImageManager.Builder(context)
@@ -52,8 +47,6 @@ class HomeFragment : Fragment(), ICropProvider{
         imageManager?.register("home", requireActivity(),this, this) { bitmap, _ -> onImageSelected(bitmap) }
 
     }
-
-
 
     override fun openCrop(fragment: CropFragment) {
 
@@ -104,6 +97,5 @@ class HomeFragment : Fragment(), ICropProvider{
             }
         }
     }
-
 
 }

@@ -12,9 +12,11 @@ import android.provider.MediaStore
 import android.util.Log
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
+import com.twobayt.imagemanager.PhotoPickerAvailabilityChecker.isPhotoPickerAvailable
 import java.io.File
 import java.io.IOException
 import java.io.Serializable
@@ -30,6 +32,7 @@ class ImageManager private constructor(builder: Builder){
 
     private var galleryLauncher: ActivityResultLauncher<Intent>? = null
     private var cameraLauncher: ActivityResultLauncher<Intent>? = null
+    private var photoPickerLauncher: ActivityResultLauncher<PickVisualMediaRequest>? = null
 
     private var mCurrentPhotoPath: String? = ""
     private var mDestinationUri: Uri? = null
@@ -41,6 +44,8 @@ class ImageManager private constructor(builder: Builder){
     private var targetHeight = Int.MAX_VALUE
     private var debugLogEnabled = false
     private var fixExif = false
+
+
 
 
 
@@ -91,6 +96,16 @@ class ImageManager private constructor(builder: Builder){
                 mCurrentPhotoPath = getRealPath(activity, result.data?.data)
                 //val resultBitmap = getBitmapFromCurrentPath()
                 handleBitmap(tag, openCropProvider, mCurrentPhotoPath, Source.GALLERY)
+            }
+        }
+        this.photoPickerLauncher = fragment.registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            fixExif = false // force for gallery
+            if (uri != null) {
+                mCurrentPhotoPath = getRealPath(activity, uri)
+                handleBitmap(tag, openCropProvider, mCurrentPhotoPath, Source.GALLERY)
+                Log.d("PhotoPicker", "Selected URI: $uri")
+            } else {
+                Log.d("PhotoPicker", "No media selected")
             }
         }
     }
@@ -263,8 +278,12 @@ class ImageManager private constructor(builder: Builder){
     }
 
     fun launchGallery() {
-        val intent = dispatchGalleryIntent()
-        galleryLauncher?.launch(intent)
+        if(isPhotoPickerAvailable()){
+            photoPickerLauncher?.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
+        }else {
+            val intent = dispatchGalleryIntent()
+            galleryLauncher?.launch(intent)
+        }
     }
 
     private fun getRealPath(activity: Activity, selectedImageUri: Uri?): String? { // for gallery uri
