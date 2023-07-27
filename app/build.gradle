@@ -35,7 +35,7 @@ android {
 }
 
 dependencies {
-    implementation "androidx.activity:activity-ktx:1.8.0-alpha06"
+    implementation "androidx.activity:activity-ktx:1.7.2"
     implementation 'androidx.core:core-ktx:1.6.0'
     implementation 'androidx.appcompat:appcompat:1.3.1'
     implementation 'com.google.android.material:material:1.4.0'
@@ -48,5 +48,4 @@ dependencies {
     //implementation 'com.edmodo:cropper:1.0.1'
     //Module Projects
     implementation project(':imagemanager')
-
 }

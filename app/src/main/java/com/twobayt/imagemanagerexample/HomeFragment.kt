@@ -3,8 +3,8 @@ package com.twobayt.imagemanagerexample
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -49,7 +49,6 @@ class HomeFragment : Fragment(), ICropProvider{
     }
 
     override fun openCrop(fragment: CropFragment) {
-
         activity?.supportFragmentManager
             ?.beginTransaction()
             ?.add(R.id.content, fragment)
@@ -58,9 +57,13 @@ class HomeFragment : Fragment(), ICropProvider{
     }
 
     private fun checkWriteStoragePermission(){
-        val hasWriteContactsPermission = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE)
-        if (hasWriteContactsPermission != PackageManager.PERMISSION_GRANTED) {
-            permissionsResultCallback.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        if(Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2 && ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED){
+            readPermissionResult.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
+            return
+        }
+
+        if(Build.VERSION.SDK_INT < Build.VERSION_CODES.P && ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED){
+            writePermissionResult.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
             return
         }
     }
@@ -89,11 +92,21 @@ class HomeFragment : Fragment(), ICropProvider{
         selectedImage = v.findViewById(R.id.selected_image)
     }
 
-    private val permissionsResultCallback = registerForActivityResult(ActivityResultContracts.RequestPermission()){
+    private val writePermissionResult = registerForActivityResult(ActivityResultContracts.RequestPermission()){
+
         when (it) {
-            true -> { println("Permission has been granted by user") }
+            true -> { println("Write Permission has been granted by user") }
             false -> {
-                Toast.makeText(requireContext(), "Permission denied", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Permission write denied", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private val readPermissionResult = registerForActivityResult(ActivityResultContracts.RequestPermission()){
+        when (it) {
+            true -> { println("Read Permission has been granted by user") }
+            false -> {
+                Toast.makeText(requireContext(), "Permission read denied", Toast.LENGTH_SHORT).show()
             }
         }
     }
