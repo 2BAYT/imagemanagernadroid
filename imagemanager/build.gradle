@@ -1,8 +1,6 @@
 plugins {
     id 'com.android.library'
     id 'kotlin-android'
-    id 'maven-publish'
-
 }
 
 def getVersionName = { ->
@@ -15,13 +13,11 @@ def getReleaseOutputName = { -> return "imagemanager" }
 
 
 android {
-    compileSdk 30
+    compileSdk 33
 
     defaultConfig {
         minSdk 21
-        targetSdk 30
-        versionCode 1
-        versionName getVersionName()
+        targetSdk 33
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
@@ -40,6 +36,7 @@ android {
     kotlinOptions {
         jvmTarget = '1.8'
     }
+    namespace 'com.twobayt.imagemanager'
 
 
 }
@@ -69,24 +66,24 @@ dependencies {
     androidTestImplementation 'androidx.test:runner:1.4.0'
     androidTestImplementation 'androidx.test:rules:1.4.0'
 }
-
-publishing {
-    repositories {
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/2bayt/imagemanagernadroid")
-            credentials {
-                username = project.findProperty("gpr.user") ?: System.getenv("GITHUB_USER")
-                password = project.findProperty("gpr.key") ?: System.getenv("GITHUB_PERSONAL_ACCESS_TOKEN")
-            }
-        }
-    }
-    publications {
-        bar(MavenPublication) {
-            groupId 'com.twobayt.imagemanager'
-            artifactId getArtificatId()
-            version getVersionName()
-            artifact("$buildDir/outputs/aar/${getReleaseOutputName()}-release.aar")
-        }
-    }
-}
+//
+//publishing {
+//    repositories {
+//        maven {
+//            name = "GitHubPackages"
+//            url = uri("https://maven.pkg.github.com/2bayt/imagemanagernadroid")
+//            credentials {
+//                username = project.findProperty("gpr.user") ?: System.getenv("GITHUB_USER")
+//                password = project.findProperty("gpr.key") ?: System.getenv("GITHUB_PERSONAL_ACCESS_TOKEN")
+//            }
+//        }
+//    }
+//    publications {
+//        bar(MavenPublication) {
+//            groupId 'com.twobayt.imagemanager'
+//            artifactId getArtificatId()
+//            version getVersionName()
+//            artifact("$buildDir/outputs/aar/${getReleaseOutputName()}-release.aar")
+//        }
+//    }
+//}
