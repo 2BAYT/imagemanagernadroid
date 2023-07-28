@@ -27,6 +27,12 @@ android {
     namespace 'com.twobayt.imagemanager'
 }
 
+android.libraryVariants.all { variant ->
+    variant.outputs.all { output ->
+        outputFileName = "${archivesBaseName}-${module_version}.aar"
+    }
+}
+
 dependencies {
     implementation "androidx.activity:activity-ktx:1.7.2"
     implementation 'io.reactivex.rxjava2:rxandroid:2.0.2'
