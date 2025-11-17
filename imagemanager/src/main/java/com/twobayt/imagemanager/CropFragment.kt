@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -23,6 +24,7 @@ class CropFragment : Fragment() {
         prepareView(v)
         prepareImage()
         setListeners()
+        applyBottomWindowInsets(bottomFL)
         return v
     }
 
@@ -83,7 +85,9 @@ class CropFragment : Fragment() {
     private lateinit var rotateLeftIV: ImageView
     private lateinit var okTV: TextView
     private lateinit var cancelTV: TextView
+    private lateinit var bottomFL: FrameLayout
     private fun prepareView(v: View) {
+        bottomFL = v.findViewById(R.id.bottomFL)
         okTV = v.findViewById(R.id.okTV)
         cancelTV = v.findViewById(R.id.cancelTV)
         rotateRightIV = v.findViewById<View>(R.id.rotateRightIV) as ImageView
